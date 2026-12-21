@@ -49,17 +49,12 @@
       {%- if doc.teaser -%}{{ doc.teaser }}{%- else -%}{{ entry.abstract | strip_html | truncatewords: 32 }}{%- endif -%}
     </p>
     <div class="paper-card-foot">
-      {% if doc %}
-        {% if journey != '' %}
-          <span class="journey-tag ready"><i class="fa-solid fa-route"></i> Read the journey</span>
-        {% else %}
-          <span class="journey-tag"><i class="fa-solid fa-route"></i> Journey coming soon</span>
-        {% endif %}
-        <span class="paper-card-go">Materials and BibTeX <i class="fa-solid fa-arrow-right"></i></span>
+      {% if doc and journey != '' %}
+        <span class="journey-tag ready"><i class="fa-solid fa-route"></i> Journey</span>
       {% else %}
         <span></span>
-        <span class="paper-card-go">Read the paper <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
       {% endif %}
+      <span class="paper-card-go">Read more <i class="fa-solid fa-arrow-right"></i></span>
     </div>
   </div>
 </a>

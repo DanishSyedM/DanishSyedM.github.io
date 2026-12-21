@@ -632,6 +632,17 @@ a {
 
 .paper-section { margin-top: 48px; }
 
+.paper-soon {
+  margin: 0;
+  padding: 16px 20px;
+  border-radius: 12px;
+  border: 1px dashed var(--line);
+  background: color-mix(in srgb, var(--raised) 60%, transparent);
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
 /* Blog index of paper pages */
 .paper-cards {
   display: grid;

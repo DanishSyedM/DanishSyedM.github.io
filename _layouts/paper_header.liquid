@@ -47,7 +47,7 @@
     {%- endif -%}
     {%- if entry.website %}<a class="paper-btn{% unless entry.pdf or entry.html %} primary{% endunless %}" href="{{ entry.website }}"><i class="fa-solid fa-globe"></i> Project page</a>{% endif -%}
     {%- if entry.doi %}<a class="paper-btn" href="https://doi.org/{{ entry.doi }}"><i class="ai ai-doi"></i> DOI</a>{% endif -%}
-    {%- if entry.bibtex_show %}<a class="paper-btn" href="#bibtex"><i class="fa-solid fa-quote-right"></i> BibTeX</a>{% endif -%}
+    {%- if entry.bibtex_show or entry.bibtex_soon %}<a class="paper-btn" href="#bibtex"><i class="fa-solid fa-quote-right"></i> BibTeX</a>{% endif -%}
   </div>
 </header>
 
@@ -66,5 +66,10 @@
       {{- entry.bibtex | hideCustomBibtex -}}
       {% endhighlight %}
     </div>
+  </section>
+{% elsif entry.bibtex_soon %}
+  <section class="section paper-section" id="bibtex">
+    <div class="section-head"><h2>BibTeX</h2></div>
+    <p class="paper-soon">Coming soon</p>
   </section>
 {% endif %}

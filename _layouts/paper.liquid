@@ -4,7 +4,7 @@ layout: default
 {%- comment -%}
   One page per paper. The header, buttons, abstract and BibTeX come from the
   bib entry named by `bib_key`. The body of the _papers/*.md file is the
-  journey write-up; while it is empty, a "coming soon" note shows instead.
+  journey write-up; the section only appears once it has text.
 {%- endcomment -%}
 <div class="post paper-page">
   <a class="paper-back" href="{{ '/publications/' | relative_url }}"><i class="fa-solid fa-arrow-left"></i> Research</a>
@@ -12,17 +12,10 @@ layout: default
   {% paper_entry %}
 
   {% assign journey = content | strip_html | strip %}
-  <section class="section paper-section journey" id="journey">
-    <div class="section-head"><h2>The journey</h2></div>
-    {% if journey != '' %}
+  {% if journey != '' %}
+    <section class="section paper-section journey" id="journey">
+      <div class="section-head"><h2>The journey</h2></div>
       <article class="journey-body">{{ content }}</article>
-    {% else %}
-      <div class="journey-soon">
-        <p class="journey-soon-title">Coming soon</p>
-        <p>
-          {{ page.teaser | default: 'A walkthrough of how this paper came together: the first idea, what did not work, and how it reached the final version.' }}
-        </p>
-      </div>
-    {% endif %}
-  </section>
+    </section>
+  {% endif %}
 </div>

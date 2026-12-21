@@ -7,5 +7,5 @@ title: Real-time localization on IoT edge devices
 
 <!--
   Write the journey below this comment (Markdown, HTML and inline scripts all work).
-  While this part is empty, the page shows a "Coming soon" note.
+  The "The journey" section appears once this part has text.
 -->

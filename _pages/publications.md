@@ -2,7 +2,6 @@
 layout: page
 permalink: /publications/
 title: research
-description: Papers, their materials, and the story behind each one
 nav: true
 nav_order: 2
 ---
