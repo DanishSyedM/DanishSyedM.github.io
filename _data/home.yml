@@ -1,0 +1,74 @@
+﻿# Content for the home page sections. Edit freely: each list is rendered in order.
+# highlights: set accent: true on the one figure that should stand out.
+
+highlights:
+  - value: "AIR 3"
+    label: Amazon ML Challenge 2024
+    note: of 75,000+ participants
+    accent: true
+  - value: "4"
+    label: Research papers
+    note: ICML, IEEE TNSE, MICCAI, COMSNETS
+  - value: "+15.7%"
+    label: AUROC with WISER
+    note: best case vs prior methods
+  - value: "3"
+    label: Research internships
+    note: IISc Bengaluru, IIT Delhi
+
+experience:
+  - org: Vision and AI Lab, IISc Bengaluru
+    role: Research Intern · Prof. R. Venkatesh Babu
+    dates: May 2024 – Aug 2024
+    summary: >
+      Reconstructed 3D models of large-scale scenes with federated learning and
+      3D Gaussian Splatting, and designed a level-of-detail strategy for merging
+      decentralized client models.
+    tags: [PyTorch, 3D Gaussian Splatting, Federated Learning]
+  - org: MISN Lab, IIT Delhi
+    role: Research Intern · Prof. Sandeep Kumar
+    dates: Jan 2024 – Feb 2024
+    summary: >
+      Applied graph coarsening to gigapixel histopathology images: halved graph
+      size, cut average RoI size from 10.4 MB to 1.4 MB, and reached an F1 of 0.67
+      on 5-class BRACS, above SOTA. Paper at GRAIL, MICCAI 2024.
+    tags: [Graph ML, DGL, PyTorch]
+  - org: Representation Learning Lab, IISc Bengaluru
+    role: Research Intern · Prof. Prathosh A P
+    dates: May 2023 – Oct 2023
+    summary: >
+      Built WISER, combining weak supervision with domain-invariant representation
+      learning to predict cancer drug response, improving AUROC by up to 15.7%.
+      Paper at ICML 2024.
+    tags: [PyTorch, Weak Supervision, Representation Learning]
+
+projects:
+  - title: Quantum Neural Network Compression for HAR
+    context: Bachelor thesis
+    summary: >
+      Hybrid quantum-classical network for Wi-Fi CSI human activity recognition,
+      compressed with gate pruning and parameter quantization to cut circuit depth
+      for NISQ hardware.
+    tags: [Python, Qiskit, Quantum ML]
+  - title: Real-Time Indoor Localization on Edge Devices
+    context: Design lab, 2024
+    summary: >
+      Localization with the α-η-κ-μ fading model and a new approximation that runs
+      280× faster than the exact method, deployed on a Raspberry Pi Zero W.
+    tags: [Python, C++, Linux, IoT]
+    link: https://ieeexplore.ieee.org/abstract/document/10713179
+    link_label: Paper
+  - title: Lunar Image Super-Resolution
+    context: Inter IIT, 2023
+    summary: >
+      Two-stage deep CNN with channel-space attention to upscale Chandrayaan OHRC
+      images 16×, reaching SSIM 0.86 end to end.
+    tags: [PyTorch, OpenCV, Computer Vision]
+
+skills:
+  - group: Machine learning
+    items: [PyTorch, PyTorch Geometric, DGL, Scikit-learn, Computer Vision, Deep Learning, Graph ML]
+  - group: Data
+    items: [NumPy, Pandas, SciPy, OpenCV, Matplotlib]
+  - group: Languages & tools
+    items: [Python, C/C++, MATLAB, Qiskit, Linux, Git]

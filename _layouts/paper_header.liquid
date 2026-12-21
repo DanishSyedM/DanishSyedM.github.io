@@ -1,0 +1,70 @@
+---
+---
+{%- comment -%}
+  Header of a paper page: venue, title, authors, material buttons, abstract and BibTeX.
+  Everything comes from the paper's entry in _bibliography/papers.bib, so a new
+  link (code, slides, poster, video ...) added there shows up here and on the
+  Research page at once.
+{%- endcomment -%}
+<header class="paper-header">
+  <p class="paper-venue">
+    {% if entry.abbr %}<span class="paper-abbr">{{ entry.abbr }}</span>{% endif %}
+    <span>{{ entry.booktitle | default: entry.journal }}{% if entry.year %} · {{ entry.year }}{% endif %}</span>
+  </p>
+  <h1 class="paper-title">{{ entry.title }}</h1>
+  <p class="paper-authors">
+    {%- for author in entry.author_array -%}
+      {%- assign last = author.last | remove: '*' -%}
+      {%- assign name = author.first | append: ' ' | append: last -%}
+      {%- if author.last contains '*' %}{% assign name = name | append: '<sup>*</sup>' %}{% endif -%}
+      {%- if last == site.last_name -%}<strong>{{ name }}</strong>{%- else -%}{{ name }}{%- endif -%}
+      {%- unless forloop.last %}, {% endunless -%}
+    {%- endfor -%}
+  </p>
+  {% if entry.author contains '*' %}<p class="paper-note"><sup>*</sup> Equal contribution</p>{% endif %}
+
+  <div class="paper-links">
+    {%- if entry.pdf -%}
+      {%- if entry.pdf contains '://' %}{% assign href = entry.pdf %}{% else %}{% assign href = entry.pdf | prepend: '/assets/pdf/' | relative_url %}{% endif -%}
+      <a class="paper-btn primary" href="{{ href }}"><i class="fa-regular fa-file-pdf"></i> Paper</a>
+    {%- elsif entry.html -%}
+      <a class="paper-btn primary" href="{{ entry.html }}"><i class="fa-regular fa-file-lines"></i> Paper</a>
+    {%- endif -%}
+    {%- if entry.arxiv %}<a class="paper-btn" href="https://arxiv.org/abs/{{ entry.arxiv }}"><i class="ai ai-arxiv"></i> arXiv</a>{% endif -%}
+    {%- if entry.code %}<a class="paper-btn" href="{{ entry.code }}"><i class="fa-brands fa-github"></i> Code</a>{% endif -%}
+    {%- if entry.slides -%}
+      {%- if entry.slides contains '://' %}{% assign href = entry.slides %}{% else %}{% assign href = entry.slides | prepend: '/assets/pdf/' | relative_url %}{% endif -%}
+      <a class="paper-btn" href="{{ href }}"><i class="fa-solid fa-person-chalkboard"></i> Slides</a>
+    {%- endif -%}
+    {%- if entry.poster -%}
+      {%- if entry.poster contains '://' %}{% assign href = entry.poster %}{% else %}{% assign href = entry.poster | prepend: '/assets/pdf/' | relative_url %}{% endif -%}
+      <a class="paper-btn" href="{{ href }}"><i class="fa-regular fa-image"></i> Poster</a>
+    {%- endif -%}
+    {%- if entry.video %}<a class="paper-btn" href="{{ entry.video }}"><i class="fa-regular fa-circle-play"></i> Video</a>{% endif -%}
+    {%- if entry.supp -%}
+      {%- if entry.supp contains '://' %}{% assign href = entry.supp %}{% else %}{% assign href = entry.supp | prepend: '/assets/pdf/' | relative_url %}{% endif -%}
+      <a class="paper-btn" href="{{ href }}"><i class="fa-regular fa-folder-open"></i> Supplementary</a>
+    {%- endif -%}
+    {%- if entry.website %}<a class="paper-btn{% unless entry.pdf or entry.html %} primary{% endunless %}" href="{{ entry.website }}"><i class="fa-solid fa-globe"></i> Project page</a>{% endif -%}
+    {%- if entry.doi %}<a class="paper-btn" href="https://doi.org/{{ entry.doi }}"><i class="ai ai-doi"></i> DOI</a>{% endif -%}
+    {%- if entry.bibtex_show %}<a class="paper-btn" href="#bibtex"><i class="fa-solid fa-quote-right"></i> BibTeX</a>{% endif -%}
+  </div>
+</header>
+
+{% if entry.abstract %}
+  <section class="section paper-section">
+    <div class="section-head"><h2>Abstract</h2></div>
+    <p class="paper-abstract">{{ entry.abstract }}</p>
+  </section>
+{% endif %}
+
+{% if entry.bibtex_show %}
+  <section class="section paper-section" id="bibtex">
+    <div class="section-head"><h2>BibTeX</h2></div>
+    <div class="paper-bibtex">
+      {% highlight bibtex %}
+      {{- entry.bibtex | hideCustomBibtex -}}
+      {% endhighlight %}
+    </div>
+  </section>
+{% endif %}

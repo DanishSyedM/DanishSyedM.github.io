@@ -3,6 +3,18 @@
 
 @string{aps = {American Physical Society,}}
 
+@inproceedings{singhal2027f3,
+      abbr={3DV},
+      bibtex_show={true},
+      title={F³: Flexible Feed-Forward Models for Scene Reconstruction},
+      author={Singhal*, Badrinath and Danish*, Syed Mohammed and Iyer, Sreehari and Dhiman, Ankit and Babu, R. Venkatesh},
+      booktitle={International Conference on 3D Vision (3DV)},
+      year={2027},
+      website={https://badrinaths.github.io/F3/},
+      abstract={Feed-forward scene reconstruction models have a fixed compute cost once trained. F³ is a training framework that learns a coarse-to-fine latent hierarchy with Matryoshka-style nested representations, so capacity can be scaled at inference by truncating the latents. A symmetric learning strategy balances gradients so every granularity is optimized equally. Integrated into several existing feed-forward methods, F³ keeps high reconstruction fidelity even after a 25% reduction in capacity.},
+      selected={true}
+}
+
 @inproceedings{shubham2024wiserweaksupervisionsupervised,
       abbr={ICML},
       bibtex_show={true},
@@ -10,10 +22,11 @@
       author={Kumar Shubham and Aishwarya Jayagopal and Syed Mohammed Danish and Prathosh AP and Vaibhav Rajan},
       booktitle={International Conference on Machine Learning (ICML)},
       year={2024},
+      month={jul},
       url={https://arxiv.org/abs/2405.04078}, 
       html={https://arxiv.org/abs/2405.04078}, 
       abstract={Cancer, a leading cause of death globally, occurs due to genomic changes and manifests heterogeneously across patients. To advance research on personalized treatment strategies, the effectiveness of various drugs on cells derived from cancers (`cell lines') is experimentally determined in laboratory settings. Nevertheless, variations in the distribution of genomic data and drug responses between cell lines and humans arise due to biological and environmental differences. Moreover, while genomic profiles of many cancer patients are readily available, the scarcity of corresponding drug response data limits the ability to train machine learning models that can predict drug response in patients effectively. Recent cancer drug response prediction methods have largely followed the paradigm of unsupervised domain-invariant representation learning followed by a downstream drug response classification step. Introducing supervision in both stages is challenging due to heterogeneous patient response to drugs and limited drug response data. This paper addresses these challenges through a novel representation learning method in the first phase and weak supervision in the second. Experimental results on real patient data demonstrate the efficacy of our method (WISER) over state-of-the-art alternatives on predicting personalized drug response.},
-      selected={false},
+      selected={true},
       preview={wiser.png}
 
 }
@@ -25,6 +38,7 @@
       title={A Unified α−η−κ−μ Fading Model Based Real-Time Localization on IoT Edge Devices}, 
       abstract={Wi-Fi-based localization using Received Signal Strength (RSS) is widely adopted due to its cost-effectiveness and ubiquity. However, localization accuracy of RSS-based localization degrades due to random fluctuations from shadowing and multipath fading effects. Existing fading distributions like Rayleigh, κ−μ , and α-KMS struggle to capture all factors contributing to fading. In contrast, the α−η−κ−μ distribution offers the most generalized coverage of fading in literature. However, as fading distributions become more generalized, their computational demands also increases. This results in a trade-off between localization accuracy and complexity, which is undesirable for real-time localization. In this work, we propose a novel localization strategy utilizing the α−η−κ−μ distribution combined with a novel approximation method that significantly reduces computational overhead while maintaining accuracy. Our proposed strategy effectively mitigates the trade-off between localization accuracy and complexity, outperforming existing state-of-the-art (SOTA) localization techniques on simulated and real-world testbeds. The proposed strategy achieves accurate localization with a speedup of 280 times over non-approximated methods. We validate its feasibility for real-time tasks on low-compute edge device Raspberry Pi Zero W, where it demonstrates fast and accurate localization, making it suitable for real-time edge applications.},
       year={2024},
+      month={oct},
       bibtex_show={true},
       journal={IEEE Transactions on Network Science and Engineering}, 
       volume={11},
@@ -33,5 +47,6 @@
       keywords={Location awareness;Accuracy;Real-time systems;Rayleigh channels;Computational modeling;Maximum likelihood estimation;Fingerprint recognition;Fluctuations;Wireless fidelity;Smart devices;Edge computing;fading;IoT;localization},
       url={https://ieeexplore.ieee.org/abstract/document/10713179},
       html={https://ieeexplore.ieee.org/abstract/document/10713179},
+      selected={true},
 }
 

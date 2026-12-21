@@ -1,0 +1,42 @@
+{% assign home = site.data.home %}
+{% if home.experience %}
+  <section class="section">
+    <div class="section-head"><h2>Research experience</h2></div>
+    <ol class="rows">
+      {% for e in home.experience %}
+        <li class="row-item">
+          <span class="meta">{{ e.dates }}</span>
+          <div>
+            <div class="row-title"><h3>{{ e.org }}</h3></div>
+            <p class="row-sub">{{ e.role }}</p>
+            <p class="exp-summary">{{ e.summary }}</p>
+            {% if e.tags %}<p class="stack meta">{{ e.tags | join: ' · ' }}</p>{% endif %}
+          </div>
+        </li>
+      {% endfor %}
+    </ol>
+  </section>
+{% endif %}
+
+{% if home.projects %}
+  <section class="section">
+    <div class="section-head"><h2>Projects</h2></div>
+    <ol class="rows">
+      {% for p in home.projects %}
+        <li class="row-item">
+          <span class="meta">{{ p.context }}</span>
+          <div>
+            <div class="row-title">
+              <h3>{{ p.title }}</h3>
+              {% if p.link %}
+                <a class="row-link" href="{{ p.link }}" target="_blank" rel="noopener">{{ p.link_label | default: 'View' }} ↗</a>
+              {% endif %}
+            </div>
+            <p class="exp-summary">{{ p.summary }}</p>
+            {% if p.tags %}<p class="stack meta">{{ p.tags | join: ' · ' }}</p>{% endif %}
+          </div>
+        </li>
+      {% endfor %}
+    </ol>
+  </section>
+{% endif %}

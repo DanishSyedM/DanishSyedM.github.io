@@ -184,6 +184,10 @@
 
     <!-- Links/Buttons -->
     <div class="links">
+      {% assign paper_page = site.papers | where: 'bib_key', entry.key | first %}
+      {% if paper_page %}
+        <a href="{{ paper_page.url | relative_url }}" class="btn btn-sm z-depth-0 paper-page-btn" role="button">Paper page</a>
+      {% endif %}
       {% if entry.award %}
         <a class="award btn btn-sm z-depth-0" role="button">
           {%- if entry.award_name %}{{ entry.award_name }}{% else %}Awarded{% endif -%}

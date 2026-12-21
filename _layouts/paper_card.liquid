@@ -1,0 +1,65 @@
+---
+---
+{%- comment -%}
+  One publication card on the Research page (_pages/publications.md).
+  Links to the paper's page in _papers/ when there is one, otherwise to the paper itself.
+  Cover image: `cover:` in the paper's _papers/*.md (file in assets/img/), else the
+  bib entry's `preview`, else a generated tile in one of three tones.
+{%- endcomment -%}
+{%- assign doc = site.papers | where: 'bib_key', entry.key | first -%}
+{%- assign journey = doc.content | strip_html | strip -%}
+{%- assign tone = entry.key | size | modulo: 3 -%}
+{%- if doc.cover -%}
+  {%- assign cover = doc.cover | prepend: '/assets/img/' | relative_url -%}
+{%- elsif entry.preview -%}
+  {%- if entry.preview contains '://' %}{% assign cover = entry.preview %}{% else %}{% assign cover = entry.preview | prepend: '/assets/img/publication_preview/' | relative_url %}{% endif -%}
+{%- else -%}
+  {%- assign cover = nil -%}
+{%- endif -%}
+{%- if doc -%}
+  {%- assign card_href = doc.url | relative_url -%}
+{%- else -%}
+  {%- assign card_href = entry.html | default: entry.url -%}
+{%- endif -%}
+<a class="paper-card tone-{{ tone }}" href="{{ card_href }}">
+  <div class="paper-card-cover{% unless cover %} generated{% endunless %}">
+    {%- if cover -%}
+      <img src="{{ cover }}" alt="" loading="lazy">
+    {%- else -%}
+      <span class="cover-abbr">{{ entry.abbr | default: entry.year }}</span>
+    {%- endif -%}
+  </div>
+
+  <div class="paper-card-body">
+    <p class="paper-venue">
+      {% if entry.abbr %}<span class="paper-abbr">{{ entry.abbr }}</span>{% endif %}
+      <span>{{ entry.year }}</span>
+    </p>
+    <p class="paper-card-title">{{ entry.title }}</p>
+    <p class="paper-card-authors">
+      {%- for author in entry.author_array -%}
+        {%- assign last = author.last | remove: '*' -%}
+        {%- assign name = author.first | append: ' ' | append: last -%}
+        {%- if author.last contains '*' %}{% assign name = name | append: '<sup>*</sup>' %}{% endif -%}
+        {%- if last == site.last_name -%}<strong>{{ name }}</strong>{%- else -%}{{ name }}{%- endif -%}
+        {%- unless forloop.last %}, {% endunless -%}
+      {%- endfor -%}
+    </p>
+    <p class="paper-card-teaser">
+      {%- if doc.teaser -%}{{ doc.teaser }}{%- else -%}{{ entry.abstract | strip_html | truncatewords: 32 }}{%- endif -%}
+    </p>
+    <div class="paper-card-foot">
+      {% if doc %}
+        {% if journey != '' %}
+          <span class="journey-tag ready"><i class="fa-solid fa-route"></i> Read the journey</span>
+        {% else %}
+          <span class="journey-tag"><i class="fa-solid fa-route"></i> Journey coming soon</span>
+        {% endif %}
+        <span class="paper-card-go">Materials and BibTeX <i class="fa-solid fa-arrow-right"></i></span>
+      {% else %}
+        <span></span>
+        <span class="paper-card-go">Read the paper <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+      {% endif %}
+    </div>
+  </div>
+</a>
